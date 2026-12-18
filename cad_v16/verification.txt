@@ -1,0 +1,6 @@
+RingLeg16.urdf mass 4.745067364999695 dofs 4 joints 4 ok
+allterrain_pro.xml mass 4.745067364999695 dofs 10 joints 5 ok
+RingLeg16_front10.urdf mass 4.745067364999695 dofs 4 joints 4 ok
+allterrain_pro_front10.xml mass 4.745067364999695 dofs 10 joints 5 ok
+RingLeg16_rear10.urdf mass 4.745067364999695 dofs 4 joints 4 ok
+allterrain_pro_rear10.xml mass 4.745067364999695 dofs 10 joints 5 ok

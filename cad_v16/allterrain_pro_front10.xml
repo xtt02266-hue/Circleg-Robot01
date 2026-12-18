@@ -1,0 +1,271 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="allterrain">
+  <compiler angle="radian" />
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" />
+  <default>
+    <geom contype="1" conaffinity="2" friction="1 .003 .0001" solref=".008 1" />
+    <default class="visual">
+      <geom contype="0" conaffinity="0" rgba=".26 .43 .56 1" />
+    </default>
+  </default>
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" rgb1=".64 .71 .76" rgb2=".83 .87 .89" width="256" height="256" />
+    <material name="floor" texture="grid" texrepeat="4 4" texuniform="true" />
+    <hfield name="rough_hf" file="rough_hfield_pro.png" size="8.00000 1.20000 0.07200 0.02000" />
+    <mesh name="case_hull" vertex="0.065 -0.085 0.09 0.065 0.085 0.09 0.0642314112161 -0.085 0.0978036128806 0.0642314112161 0.085 0.0978036128806 0.0619551813005 -0.085 0.105307337295 0.0619551813005 0.085 0.105307337295 0.0582587844921 -0.085 0.112222809321 0.0582587844921 0.085 0.112222809321 0.0532842712475 -0.085 0.118284271247 0.0532842712475 0.085 0.118284271247 0.0472228093208 -0.085 0.123258784492 0.0472228093208 0.085 0.123258784492 0.0403073372946 -0.085 0.1269551813 0.0403073372946 0.085 0.1269551813 0.0328036128806 -0.085 0.129231411216 0.0328036128806 0.085 0.129231411216 0.025 -0.085 0.13 0.025 0.085 0.13 -0.025 -0.085 0.13 -0.025 0.085 0.13 -0.0328036128806 -0.085 0.129231411216 -0.0328036128806 0.085 0.129231411216 -0.0403073372946 -0.085 0.1269551813 -0.0403073372946 0.085 0.1269551813 -0.0472228093208 -0.085 0.123258784492 -0.0472228093208 0.085 0.123258784492 -0.0532842712475 -0.085 0.118284271247 -0.0532842712475 0.085 0.118284271247 -0.0582587844921 -0.085 0.112222809321 -0.0582587844921 0.085 0.112222809321 -0.0619551813005 -0.085 0.105307337295 -0.0619551813005 0.085 0.105307337295 -0.0642314112161 -0.085 0.0978036128806 -0.0642314112161 0.085 0.0978036128806 -0.065 -0.085 0.09 -0.065 0.085 0.09 -0.065 -0.085 -0.033 -0.065 0.085 -0.033 -0.0647694233648 -0.085 -0.0353410838642 -0.0647694233648 0.085 -0.0353410838642 -0.0640865543901 -0.085 -0.0375922011884 -0.0640865543901 0.085 -0.0375922011884 -0.0629776353476 -0.085 -0.0396668427962 -0.0629776353476 0.085 -0.0396668427962 -0.0614852813742 -0.085 -0.0414852813742 -0.0614852813742 0.085 -0.0414852813742 -0.0596668427962 -0.085 -0.0429776353476 -0.0596668427962 0.085 -0.0429776353476 -0.0575922011884 -0.085 -0.0440865543901 -0.0575922011884 0.085 -0.0440865543901 -0.0553410838642 -0.085 -0.0447694233648 -0.0553410838642 0.085 -0.0447694233648 -0.053 -0.085 -0.045 -0.053 0.085 -0.045 0.053 -0.085 -0.045 0.053 0.085 -0.045 0.0553410838642 -0.085 -0.0447694233648 0.0553410838642 0.085 -0.0447694233648 0.0575922011884 -0.085 -0.0440865543901 0.0575922011884 0.085 -0.0440865543901 0.0596668427962 -0.085 -0.0429776353476 0.0596668427962 0.085 -0.0429776353476 0.0614852813742 -0.085 -0.0414852813742 0.0614852813742 0.085 -0.0414852813742 0.0629776353476 -0.085 -0.0396668427962 0.0629776353476 0.085 -0.0396668427962 0.0640865543901 -0.085 -0.0375922011884 0.0640865543901 0.085 -0.0375922011884 0.0647694233648 -0.085 -0.0353410838642 0.0647694233648 0.085 -0.0353410838642 0.065 -0.085 -0.033 0.065 0.085 -0.033" />
+    <mesh name="guard_L" file="guard_L.stl" />
+    <mesh name="guard_R" file="guard_R.stl" />
+  </asset>
+  <worldbody>
+    <light pos="0 -2 6" dir="0 .2 -1" />
+    <light pos="8 12 6" dir="-.1 -.1 -1" diffuse=".5 .5 .5" />
+    <geom name="floor" type="plane" size="0 0 .1" material="floor" contype="2" conaffinity="1" />
+    <geom name="rough_terrain" type="hfield" hfield="rough_hf" pos="8.60000 21.00000 0" rgba=".44 .54 .40 1" contype="2" conaffinity="1" />
+    <geom name="ramp_0_top" type="box" pos="2.90000 3.50000 0.08408" size="0.50000 1.20000 0.08408" rgba=".48 .56 .52 1" contype="2" conaffinity="1" />
+    <geom name="ramp_1_top" type="box" pos="8.10000 3.50000 0.14106" size="0.50000 1.20000 0.14106" rgba=".48 .56 .52 1" contype="2" conaffinity="1" />
+    <geom name="ramp_2_top" type="box" pos="13.30000 3.50000 0.18469" size="0.50000 1.20000 0.18469" rgba=".48 .56 .52 1" contype="2" conaffinity="1" />
+    <geom name="ramp_3_top" type="box" pos="18.50000 3.50000 0.22940" size="0.50000 1.20000 0.22940" rgba=".60 .44 .36 1" contype="2" conaffinity="1" />
+    <geom name="ramp_4_top" type="box" pos="23.70000 3.50000 0.29118" size="0.50000 1.20000 0.29118" rgba=".60 .44 .36 1" contype="2" conaffinity="1" />
+    <geom name="st15_a_up_1" type="box" pos="0.99000 7.00000 0.00750" size="0.19000 1.20000 0.00750" rgba=".45 .56 .66 1" contype="2" conaffinity="1" />
+    <geom name="st15_a_up_2" type="box" pos="1.37000 7.00000 0.01500" size="0.19000 1.20000 0.01500" rgba=".45 .56 .66 1" contype="2" conaffinity="1" />
+    <geom name="st15_a_up_3" type="box" pos="1.75000 7.00000 0.02250" size="0.19000 1.20000 0.02250" rgba=".45 .56 .66 1" contype="2" conaffinity="1" />
+    <geom name="st15_a_up_4" type="box" pos="2.13000 7.00000 0.03000" size="0.19000 1.20000 0.03000" rgba=".45 .56 .66 1" contype="2" conaffinity="1" />
+    <geom name="st15_a_up_5" type="box" pos="2.51000 7.00000 0.03750" size="0.19000 1.20000 0.03750" rgba=".45 .56 .66 1" contype="2" conaffinity="1" />
+    <geom name="st15_a_top" type="box" pos="3.15000 7.00000 0.03750" size="0.45000 1.20000 0.03750" rgba=".38 .50 .60 1" contype="2" conaffinity="1" />
+    <geom name="st15_a_dn_4" type="box" pos="3.79000 7.00000 0.03000" size="0.19000 1.20000 0.03000" rgba=".45 .56 .66 1" contype="2" conaffinity="1" />
+    <geom name="st15_a_dn_3" type="box" pos="4.17000 7.00000 0.02250" size="0.19000 1.20000 0.02250" rgba=".45 .56 .66 1" contype="2" conaffinity="1" />
+    <geom name="st15_a_dn_2" type="box" pos="4.55000 7.00000 0.01500" size="0.19000 1.20000 0.01500" rgba=".45 .56 .66 1" contype="2" conaffinity="1" />
+    <geom name="st15_a_dn_1" type="box" pos="4.93000 7.00000 0.00750" size="0.19000 1.20000 0.00750" rgba=".45 .56 .66 1" contype="2" conaffinity="1" />
+    <geom name="st20_tight_up_1" type="box" pos="6.27000 7.00000 0.01000" size="0.15000 1.20000 0.01000" rgba=".52 .48 .68 1" contype="2" conaffinity="1" />
+    <geom name="st20_tight_up_2" type="box" pos="6.57000 7.00000 0.02000" size="0.15000 1.20000 0.02000" rgba=".52 .48 .68 1" contype="2" conaffinity="1" />
+    <geom name="st20_tight_up_3" type="box" pos="6.87000 7.00000 0.03000" size="0.15000 1.20000 0.03000" rgba=".52 .48 .68 1" contype="2" conaffinity="1" />
+    <geom name="st20_tight_up_4" type="box" pos="7.17000 7.00000 0.04000" size="0.15000 1.20000 0.04000" rgba=".52 .48 .68 1" contype="2" conaffinity="1" />
+    <geom name="st20_tight_up_5" type="box" pos="7.47000 7.00000 0.05000" size="0.15000 1.20000 0.05000" rgba=".52 .48 .68 1" contype="2" conaffinity="1" />
+    <geom name="st20_tight_top" type="box" pos="8.02000 7.00000 0.05000" size="0.40000 1.20000 0.05000" rgba=".44 .40 .60 1" contype="2" conaffinity="1" />
+    <geom name="st20_tight_dn_4" type="box" pos="8.57000 7.00000 0.04000" size="0.15000 1.20000 0.04000" rgba=".52 .48 .68 1" contype="2" conaffinity="1" />
+    <geom name="st20_tight_dn_3" type="box" pos="8.87000 7.00000 0.03000" size="0.15000 1.20000 0.03000" rgba=".52 .48 .68 1" contype="2" conaffinity="1" />
+    <geom name="st20_tight_dn_2" type="box" pos="9.17000 7.00000 0.02000" size="0.15000 1.20000 0.02000" rgba=".52 .48 .68 1" contype="2" conaffinity="1" />
+    <geom name="st20_tight_dn_1" type="box" pos="9.47000 7.00000 0.01000" size="0.15000 1.20000 0.01000" rgba=".52 .48 .68 1" contype="2" conaffinity="1" />
+    <geom name="st20_a_up_1" type="box" pos="1.01000 10.50000 0.01000" size="0.21000 1.20000 0.01000" rgba=".62 .52 .42 1" contype="2" conaffinity="1" />
+    <geom name="st20_a_up_2" type="box" pos="1.43000 10.50000 0.02000" size="0.21000 1.20000 0.02000" rgba=".62 .52 .42 1" contype="2" conaffinity="1" />
+    <geom name="st20_a_up_3" type="box" pos="1.85000 10.50000 0.03000" size="0.21000 1.20000 0.03000" rgba=".62 .52 .42 1" contype="2" conaffinity="1" />
+    <geom name="st20_a_up_4" type="box" pos="2.27000 10.50000 0.04000" size="0.21000 1.20000 0.04000" rgba=".62 .52 .42 1" contype="2" conaffinity="1" />
+    <geom name="st20_a_up_5" type="box" pos="2.69000 10.50000 0.05000" size="0.21000 1.20000 0.05000" rgba=".62 .52 .42 1" contype="2" conaffinity="1" />
+    <geom name="st20_a_top" type="box" pos="3.40000 10.50000 0.05000" size="0.50000 1.20000 0.05000" rgba=".54 .45 .36 1" contype="2" conaffinity="1" />
+    <geom name="st20_a_dn_4" type="box" pos="4.11000 10.50000 0.04000" size="0.21000 1.20000 0.04000" rgba=".62 .52 .42 1" contype="2" conaffinity="1" />
+    <geom name="st20_a_dn_3" type="box" pos="4.53000 10.50000 0.03000" size="0.21000 1.20000 0.03000" rgba=".62 .52 .42 1" contype="2" conaffinity="1" />
+    <geom name="st20_a_dn_2" type="box" pos="4.95000 10.50000 0.02000" size="0.21000 1.20000 0.02000" rgba=".62 .52 .42 1" contype="2" conaffinity="1" />
+    <geom name="st20_a_dn_1" type="box" pos="5.37000 10.50000 0.01000" size="0.21000 1.20000 0.01000" rgba=".62 .52 .42 1" contype="2" conaffinity="1" />
+    <geom name="st25_b_up_1" type="box" pos="6.86000 10.50000 0.01250" size="0.18000 1.20000 0.01250" rgba=".72 .46 .38 1" contype="2" conaffinity="1" />
+    <geom name="st25_b_up_2" type="box" pos="7.22000 10.50000 0.02500" size="0.18000 1.20000 0.02500" rgba=".72 .46 .38 1" contype="2" conaffinity="1" />
+    <geom name="st25_b_up_3" type="box" pos="7.58000 10.50000 0.03750" size="0.18000 1.20000 0.03750" rgba=".72 .46 .38 1" contype="2" conaffinity="1" />
+    <geom name="st25_b_up_4" type="box" pos="7.94000 10.50000 0.05000" size="0.18000 1.20000 0.05000" rgba=".72 .46 .38 1" contype="2" conaffinity="1" />
+    <geom name="st25_b_up_5" type="box" pos="8.30000 10.50000 0.06250" size="0.18000 1.20000 0.06250" rgba=".72 .46 .38 1" contype="2" conaffinity="1" />
+    <geom name="st25_b_top" type="box" pos="8.93000 10.50000 0.06250" size="0.45000 1.20000 0.06250" rgba=".64 .38 .32 1" contype="2" conaffinity="1" />
+    <geom name="st25_b_dn_4" type="box" pos="9.56000 10.50000 0.05000" size="0.18000 1.20000 0.05000" rgba=".72 .46 .38 1" contype="2" conaffinity="1" />
+    <geom name="st25_b_dn_3" type="box" pos="9.92000 10.50000 0.03750" size="0.18000 1.20000 0.03750" rgba=".72 .46 .38 1" contype="2" conaffinity="1" />
+    <geom name="st25_b_dn_2" type="box" pos="10.28000 10.50000 0.02500" size="0.18000 1.20000 0.02500" rgba=".72 .46 .38 1" contype="2" conaffinity="1" />
+    <geom name="st25_b_dn_1" type="box" pos="10.64000 10.50000 0.01250" size="0.18000 1.20000 0.01250" rgba=".72 .46 .38 1" contype="2" conaffinity="1" />
+    <geom name="st30_c_up_1" type="box" pos="12.21000 10.50000 0.01500" size="0.19000 1.20000 0.01500" rgba=".80 .38 .30 1" contype="2" conaffinity="1" />
+    <geom name="st30_c_up_2" type="box" pos="12.59000 10.50000 0.03000" size="0.19000 1.20000 0.03000" rgba=".80 .38 .30 1" contype="2" conaffinity="1" />
+    <geom name="st30_c_up_3" type="box" pos="12.97000 10.50000 0.04500" size="0.19000 1.20000 0.04500" rgba=".80 .38 .30 1" contype="2" conaffinity="1" />
+    <geom name="st30_c_up_4" type="box" pos="13.35000 10.50000 0.06000" size="0.19000 1.20000 0.06000" rgba=".80 .38 .30 1" contype="2" conaffinity="1" />
+    <geom name="st30_c_top" type="box" pos="14.04000 10.50000 0.06000" size="0.50000 1.20000 0.06000" rgba=".70 .32 .26 1" contype="2" conaffinity="1" />
+    <geom name="st30_c_dn_3" type="box" pos="14.73000 10.50000 0.04500" size="0.19000 1.20000 0.04500" rgba=".80 .38 .30 1" contype="2" conaffinity="1" />
+    <geom name="st30_c_dn_2" type="box" pos="15.11000 10.50000 0.03000" size="0.19000 1.20000 0.03000" rgba=".80 .38 .30 1" contype="2" conaffinity="1" />
+    <geom name="st30_c_dn_1" type="box" pos="15.49000 10.50000 0.01500" size="0.19000 1.20000 0.01500" rgba=".80 .38 .30 1" contype="2" conaffinity="1" />
+    <geom name="st25_up_1" type="box" pos="1.01000 14.00000 0.01250" size="0.21000 1.20000 0.01250" rgba=".68 .46 .40 1" contype="2" conaffinity="1" />
+    <geom name="st25_up_2" type="box" pos="1.43000 14.00000 0.02500" size="0.21000 1.20000 0.02500" rgba=".68 .46 .40 1" contype="2" conaffinity="1" />
+    <geom name="st25_up_3" type="box" pos="1.85000 14.00000 0.03750" size="0.21000 1.20000 0.03750" rgba=".68 .46 .40 1" contype="2" conaffinity="1" />
+    <geom name="st25_up_4" type="box" pos="2.27000 14.00000 0.05000" size="0.21000 1.20000 0.05000" rgba=".68 .46 .40 1" contype="2" conaffinity="1" />
+    <geom name="st25_top" type="box" pos="2.93000 14.00000 0.05000" size="0.45000 1.20000 0.05000" rgba=".60 .38 .34 1" contype="2" conaffinity="1" />
+    <geom name="st25_dn_3" type="box" pos="3.59000 14.00000 0.03750" size="0.21000 1.20000 0.03750" rgba=".68 .46 .40 1" contype="2" conaffinity="1" />
+    <geom name="st25_dn_2" type="box" pos="4.01000 14.00000 0.02500" size="0.21000 1.20000 0.02500" rgba=".68 .46 .40 1" contype="2" conaffinity="1" />
+    <geom name="st25_dn_1" type="box" pos="4.43000 14.00000 0.01250" size="0.21000 1.20000 0.01250" rgba=".68 .46 .40 1" contype="2" conaffinity="1" />
+    <geom name="bump_0" type="box" pos="5.71000 14.00000 0.01000" size="0.07000 1.20000 0.01000" rgba=".76 .55 .28 1" contype="2" conaffinity="1" />
+    <geom name="bump_1" type="box" pos="6.56000 14.00000 0.01500" size="0.07000 1.20000 0.01500" rgba=".76 .55 .28 1" contype="2" conaffinity="1" />
+    <geom name="washboard_0" type="box" pos="7.40000 14.00000 0.01250" size="0.06000 1.20000 0.01250" rgba=".82 .52 .22 1" contype="2" conaffinity="1" />
+    <geom name="washboard_1" type="box" pos="7.76000 14.00000 0.01600" size="0.06000 1.20000 0.01600" rgba=".82 .52 .22 1" contype="2" conaffinity="1" />
+    <geom name="washboard_2" type="box" pos="8.12000 14.00000 0.01250" size="0.06000 1.20000 0.01250" rgba=".82 .52 .22 1" contype="2" conaffinity="1" />
+    <geom name="washboard_3" type="box" pos="8.48000 14.00000 0.01600" size="0.06000 1.20000 0.01600" rgba=".82 .52 .22 1" contype="2" conaffinity="1" />
+    <geom name="washboard_4" type="box" pos="8.84000 14.00000 0.01250" size="0.06000 1.20000 0.01250" rgba=".82 .52 .22 1" contype="2" conaffinity="1" />
+    <geom name="washboard_5" type="box" pos="9.20000 14.00000 0.01600" size="0.06000 1.20000 0.01600" rgba=".82 .52 .22 1" contype="2" conaffinity="1" />
+    <geom name="curb_30" type="box" pos="10.85000 14.00000 0.01500" size="0.55000 1.20000 0.01500" rgba=".72 .42 .36 1" contype="2" conaffinity="1" />
+    <geom name="curb_40" type="box" pos="13.05000 14.00000 0.02000" size="0.55000 1.20000 0.02000" rgba=".78 .38 .32 1" contype="2" conaffinity="1" />
+    <geom name="curb_50" type="box" pos="15.25000 14.00000 0.02500" size="0.55000 1.20000 0.02500" rgba=".84 .32 .28 1" contype="2" conaffinity="1" />
+    <geom name="curb_60" type="box" pos="17.45000 14.00000 0.03000" size="0.55000 1.20000 0.03000" rgba=".90 .26 .24 1" contype="2" conaffinity="1" />
+    <geom name="drop80_top" type="box" pos="20.55000 14.00000 0.04000" size="0.55000 1.20000 0.04000" rgba=".50 .44 .64 1" contype="2" conaffinity="1" />
+    <geom name="drop120_top" type="box" pos="23.95000 14.00000 0.06000" size="0.55000 1.20000 0.06000" rgba=".44 .38 .62 1" contype="2" conaffinity="1" />
+    <geom name="drop160_top" type="box" pos="27.55000 14.00000 0.08000" size="0.55000 1.20000 0.08000" rgba=".38 .32 .58 1" contype="2" conaffinity="1" />
+    <geom name="drop200_top" type="box" pos="31.35000 14.00000 0.10000" size="0.55000 1.20000 0.10000" rgba=".32 .26 .54 1" contype="2" conaffinity="1" />
+    <geom name="sb_L25_top" type="box" pos="1.63000 17.68000 0.01250" size="0.55000 0.16000 0.01250" rgba=".82 .58 .26 1" contype="2" conaffinity="1" />
+    <geom name="sb_R25_top" type="box" pos="3.84000 17.32000 0.01250" size="0.55000 0.16000 0.01250" rgba=".28 .66 .62 1" contype="2" conaffinity="1" />
+    <geom name="sb_L35_top" type="box" pos="6.09000 17.68000 0.01750" size="0.55000 0.16000 0.01750" rgba=".82 .58 .26 1" contype="2" conaffinity="1" />
+    <geom name="sb_R35_top" type="box" pos="8.38000 17.32000 0.01750" size="0.55000 0.16000 0.01750" rgba=".28 .66 .62 1" contype="2" conaffinity="1" />
+    <geom name="sb_L45_top" type="box" pos="10.75000 17.68000 0.02250" size="0.60000 0.16000 0.02250" rgba=".82 .58 .26 1" contype="2" conaffinity="1" />
+    <geom name="sb_R45_top" type="box" pos="13.20000 17.32000 0.02250" size="0.60000 0.16000 0.02250" rgba=".28 .66 .62 1" contype="2" conaffinity="1" />
+    <geom name="sb_sharp_L20" type="box" pos="15.15000 17.68000 0.01000" size="0.45000 0.16000 0.01000" rgba=".86 .44 .26 1" contype="2" conaffinity="1" />
+    <geom name="sb_sharp_R20" type="box" pos="16.40000 17.32000 0.01000" size="0.45000 0.16000 0.01000" rgba=".24 .56 .74 1" contype="2" conaffinity="1" />
+    <geom name="sb_sharp_L30" type="box" pos="17.65000 17.68000 0.01500" size="0.45000 0.16000 0.01500" rgba=".86 .44 .26 1" contype="2" conaffinity="1" />
+    <geom name="sb_sharp_R30" type="box" pos="18.90000 17.32000 0.01500" size="0.45000 0.16000 0.01500" rgba=".24 .56 .74 1" contype="2" conaffinity="1" />
+    <geom name="rocker_0_top" type="box" pos="20.13500 17.68000 0.01500" size="0.21500 0.16000 0.01500" rgba=".90 .50 .20 1" contype="2" conaffinity="1" />
+    <geom name="rocker_1_top" type="box" pos="20.93500 17.32000 0.01500" size="0.21500 0.16000 0.01500" rgba=".20 .62 .78 1" contype="2" conaffinity="1" />
+    <geom name="rocker_2_top" type="box" pos="21.73500 17.68000 0.01900" size="0.21500 0.16000 0.01900" rgba=".90 .50 .20 1" contype="2" conaffinity="1" />
+    <geom name="rocker_3_top" type="box" pos="22.53500 17.32000 0.01900" size="0.21500 0.16000 0.01900" rgba=".20 .62 .78 1" contype="2" conaffinity="1" />
+    <geom name="ramp_0_up" type="box" pos="1.60314 3.50000 0.05425" quat="0.9986295 0 -0.0523360 0" size="0.80441 1.20000 0.03000" rgba=".54 .62 .56 1" contype="2" conaffinity="1" />
+    <geom name="ramp_0_dn" type="box" pos="4.19686 3.50000 0.05425" quat="0.9986295 0 0.0523360 0" size="0.80441 1.20000 0.03000" rgba=".54 .62 .56 1" contype="2" conaffinity="1" />
+    <geom name="ramp_1_up" type="box" pos="6.80521 3.50000 0.11152" quat="0.9961947 0 -0.0871557 0" size="0.81234 1.20000 0.03000" rgba=".54 .62 .56 1" contype="2" conaffinity="1" />
+    <geom name="ramp_1_dn" type="box" pos="9.39479 3.50000 0.11152" quat="0.9961947 0 0.0871557 0" size="0.81234 1.20000 0.03000" rgba=".54 .62 .56 1" contype="2" conaffinity="1" />
+    <geom name="ramp_2_up" type="box" pos="12.00675 3.50000 0.15546" quat="0.9935719 0 -0.1132032 0" size="0.82104 1.20000 0.03000" rgba=".54 .62 .56 1" contype="2" conaffinity="1" />
+    <geom name="ramp_2_dn" type="box" pos="14.59325 3.50000 0.15546" quat="0.9935719 0 0.1132032 0" size="0.82104 1.20000 0.03000" rgba=".54 .62 .56 1" contype="2" conaffinity="1" />
+    <geom name="ramp_3_up" type="box" pos="17.20827 3.50000 0.20056" quat="0.9902681 0 -0.1391731 0" size="0.83224 1.20000 0.03000" rgba=".68 .52 .42 1" contype="2" conaffinity="1" />
+    <geom name="ramp_3_dn" type="box" pos="19.79173 3.50000 0.20056" quat="0.9902681 0 0.1391731 0" size="0.83224 1.20000 0.03000" rgba=".68 .52 .42 1" contype="2" conaffinity="1" />
+    <geom name="ramp_4_up" type="box" pos="22.41026 3.50000 0.26299" quat="0.9848078 0 -0.1736482 0" size="0.85134 1.20000 0.03000" rgba=".68 .52 .42 1" contype="2" conaffinity="1" />
+    <geom name="ramp_4_dn" type="box" pos="24.98974 3.50000 0.26299" quat="0.9848078 0 0.1736482 0" size="0.85134 1.20000 0.03000" rgba=".68 .52 .42 1" contype="2" conaffinity="1" />
+    <geom name="drop80_ramp" type="box" pos="19.55266 14.00000 0.01012" quat="0.9990177 0 -0.0443134 0" size="0.45177 1.20000 0.03000" rgba=".55 .60 .52 1" contype="2" conaffinity="1" />
+    <geom name="drop120_ramp" type="box" pos="22.85325 14.00000 0.03018" quat="0.9985245 0 -0.0543039 0" size="0.55326 1.20000 0.03000" rgba=".55 .60 .52 1" contype="2" conaffinity="1" />
+    <geom name="drop160_ramp" type="box" pos="26.35366 14.00000 0.05022" quat="0.9981260 0 -0.0611923 0" size="0.65490 1.20000 0.03000" rgba=".55 .60 .52 1" contype="2" conaffinity="1" />
+    <geom name="drop200_ramp" type="box" pos="30.05396 14.00000 0.07026" quat="0.9978046 0 -0.0662273 0" size="0.75664 1.20000 0.03000" rgba=".55 .60 .52 1" contype="2" conaffinity="1" />
+    <geom name="sb_L25_up" type="box" pos="0.94089 17.68000 0.00254" quat="0.9990089 0 -0.0445101 0" size="0.14056 0.16000 0.01000" rgba=".82 .58 .26 1" contype="2" conaffinity="1" />
+    <geom name="sb_L25_dn" type="box" pos="2.31911 17.68000 0.00254" quat="0.9990089 0 0.0445101 0" size="0.14056 0.16000 0.01000" rgba=".82 .58 .26 1" contype="2" conaffinity="1" />
+    <geom name="sb_R25_up" type="box" pos="3.15089 17.32000 0.00254" quat="0.9990089 0 -0.0445101 0" size="0.14056 0.16000 0.01000" rgba=".28 .66 .62 1" contype="2" conaffinity="1" />
+    <geom name="sb_R25_dn" type="box" pos="4.52911 17.32000 0.00254" quat="0.9990089 0 0.0445101 0" size="0.14056 0.16000 0.01000" rgba=".28 .66 .62 1" contype="2" conaffinity="1" />
+    <geom name="sb_L35_up" type="box" pos="5.38109 17.68000 0.00756" quat="0.9985168 0 -0.0544440 0" size="0.16095 0.16000 0.01000" rgba=".82 .58 .26 1" contype="2" conaffinity="1" />
+    <geom name="sb_L35_dn" type="box" pos="6.79891 17.68000 0.00756" quat="0.9985168 0 0.0544440 0" size="0.16095 0.16000 0.01000" rgba=".82 .58 .26 1" contype="2" conaffinity="1" />
+    <geom name="sb_R35_up" type="box" pos="7.67109 17.32000 0.00756" quat="0.9985168 0 -0.0544440 0" size="0.16095 0.16000 0.01000" rgba=".28 .66 .62 1" contype="2" conaffinity="1" />
+    <geom name="sb_R35_dn" type="box" pos="9.08891 17.32000 0.00756" quat="0.9985168 0 0.0544440 0" size="0.16095 0.16000 0.01000" rgba=".28 .66 .62 1" contype="2" conaffinity="1" />
+    <geom name="sb_L45_up" type="box" pos="9.97628 17.68000 0.01258" quat="0.9979569 0 -0.0638914 0" size="0.17644 0.16000 0.01000" rgba=".82 .58 .26 1" contype="2" conaffinity="1" />
+    <geom name="sb_L45_dn" type="box" pos="11.52372 17.68000 0.01258" quat="0.9979569 0 0.0638914 0" size="0.17644 0.16000 0.01000" rgba=".82 .58 .26 1" contype="2" conaffinity="1" />
+    <geom name="sb_R45_up" type="box" pos="12.42628 17.32000 0.01258" quat="0.9979569 0 -0.0638914 0" size="0.17644 0.16000 0.01000" rgba=".28 .66 .62 1" contype="2" conaffinity="1" />
+    <geom name="sb_R45_dn" type="box" pos="13.97372 17.32000 0.01258" quat="0.9979569 0 0.0638914 0" size="0.17644 0.16000 0.01000" rgba=".28 .66 .62 1" contype="2" conaffinity="1" />
+    <geom name="rocker_0_up" type="box" pos="19.81135 17.68000 0.00509" quat="0.9977049 0 -0.0677120 0" size="0.11102 0.16000 0.01000" rgba=".90 .50 .20 1" contype="2" conaffinity="1" />
+    <geom name="rocker_0_dn" type="box" pos="20.45865 17.68000 0.00509" quat="0.9977049 0 0.0677120 0" size="0.11102 0.16000 0.01000" rgba=".90 .50 .20 1" contype="2" conaffinity="1" />
+    <geom name="rocker_1_up" type="box" pos="20.61135 17.32000 0.00509" quat="0.9977049 0 -0.0677120 0" size="0.11102 0.16000 0.01000" rgba=".20 .62 .78 1" contype="2" conaffinity="1" />
+    <geom name="rocker_1_dn" type="box" pos="21.25865 17.32000 0.00509" quat="0.9977049 0 0.0677120 0" size="0.11102 0.16000 0.01000" rgba=".20 .62 .78 1" contype="2" conaffinity="1" />
+    <geom name="rocker_2_up" type="box" pos="21.41170 17.68000 0.00915" quat="0.9963454 0 -0.0854156 0" size="0.11163 0.16000 0.01000" rgba=".90 .50 .20 1" contype="2" conaffinity="1" />
+    <geom name="rocker_2_dn" type="box" pos="22.05830 17.68000 0.00915" quat="0.9963454 0 0.0854156 0" size="0.11163 0.16000 0.01000" rgba=".90 .50 .20 1" contype="2" conaffinity="1" />
+    <geom name="rocker_3_up" type="box" pos="22.21170 17.32000 0.00915" quat="0.9963454 0 -0.0854156 0" size="0.11163 0.16000 0.01000" rgba=".20 .62 .78 1" contype="2" conaffinity="1" />
+    <geom name="rocker_3_dn" type="box" pos="22.85830 17.32000 0.00915" quat="0.9963454 0 0.0854156 0" size="0.11163 0.16000 0.01000" rgba=".20 .62 .78 1" contype="2" conaffinity="1" />
+    <geom name="roll_pos14" type="box" pos="24.60000 17.50726 0.10802" quat="0.9925462 0.1218693 0 0" size="1.00000 0.56684 0.03000" rgba=".44 .60 .62 1" contype="2" conaffinity="1" />
+    <geom name="roll_neg14" type="box" pos="26.90000 17.49274 0.10802" quat="0.9925462 -0.1218693 0 0" size="1.00000 0.56684 0.03000" rgba=".44 .60 .62 1" contype="2" conaffinity="1" />
+    <body name="base" pos="0 0 .0701">
+      <freejoint />
+      <camera name="follow" mode="track" pos=".65 -1.15 .50" xyaxes=".866 .5 0 -.15 .26 .954" />
+      <inertial mass="2.596902512218878" pos="0.00295708619889 0.00114276592814 0.0406136760897" fullinertia="0.0134859370985 0.00898976958637 0.00987480778223 4.63583871886e-05 -0.000250189228605 -0.000337631437667" />
+      <geom name="shell" type="mesh" mesh="case_hull" rgba=".68 .77 .82 1" />
+      <geom class="visual" type="box" size=".003 .055 .009" pos=".065 0 .1" rgba=".04 .32 .38 1" />
+      <body name="carrier_L" pos="0 0.1175 0">
+        <joint name="hip_L" axis="0 -1 0" range="-0.698131700798 3.83972435439" damping="0.12" armature="0.003" />
+        <inertial mass="0.5830227332871456" pos="-0.00330104654133 -0.00945805685198 0.0809333884083" fullinertia="0.00295636578191 0.00373617988155 0.00170585225047 1.8264431434e-05 -0.000199901015752 0.000371749277138" />
+        <geom class="visual" type="capsule" fromto="0 0 0 0 0 .158" size=".012" />
+        <geom class="visual" type="capsule" fromto=".08 0 .09 -.08 0 .09" size=".009" />
+        <body name="wheel_L" pos="0 0 .06">
+          <joint name="spin_L" axis="0 1 0" damping="0.007" armature="0.00177777777778" />
+          <inertial mass="0.49105969310326303" pos="-1.30496903543e-15 0.000268105546793 4.39368645716e-16" fullinertia="0.00353762228358 0.00692913739562 0.00353762228358 1.26108647467e-18 -7.24721389671e-18 -7.75868283051e-18" />
+          <geom name="contact_L" type="cylinder" size=".13 .0225" quat="1 1 0 0" rgba="0 0 0 0" friction="1 0.003 0.0001" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.1150000 0 0.0000000 0.1127903 0 0.0224354" rgba=".96 .53 .14 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.1127903 0 0.0224354 0.1062461 0 0.0440086" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.1062461 0 0.0440086 0.0956190 0 0.0638906" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.0956190 0 0.0638906 0.0813173 0 0.0813173" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.0813173 0 0.0813173 0.0638906 0 0.0956190" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.0638906 0 0.0956190 0.0440086 0 0.1062461" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.0440086 0 0.1062461 0.0224354 0 0.1127903" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.0224354 0 0.1127903 0.0000000 0 0.1150000" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.0000000 0 0.1150000 -0.0224354 0 0.1127903" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0224354 0 0.1127903 -0.0440086 0 0.1062461" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0440086 0 0.1062461 -0.0638906 0 0.0956190" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0638906 0 0.0956190 -0.0813173 0 0.0813173" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0813173 0 0.0813173 -0.0956190 0 0.0638906" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0956190 0 0.0638906 -0.1062461 0 0.0440086" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.1062461 0 0.0440086 -0.1127903 0 0.0224354" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.1127903 0 0.0224354 -0.1150000 0 0.0000000" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.1150000 0 0.0000000 -0.1127903 0 -0.0224354" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.1127903 0 -0.0224354 -0.1062461 0 -0.0440086" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.1062461 0 -0.0440086 -0.0956190 0 -0.0638906" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0956190 0 -0.0638906 -0.0813173 0 -0.0813173" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0813173 0 -0.0813173 -0.0638906 0 -0.0956190" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0638906 0 -0.0956190 -0.0440086 0 -0.1062461" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0440086 0 -0.1062461 -0.0224354 0 -0.1127903" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0224354 0 -0.1127903 -0.0000000 0 -0.1150000" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0000000 0 -0.1150000 0.0224354 0 -0.1127903" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.0224354 0 -0.1127903 0.0440086 0 -0.1062461" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.0440086 0 -0.1062461 0.0638906 0 -0.0956190" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.0638906 0 -0.0956190 0.0813173 0 -0.0813173" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.0813173 0 -0.0813173 0.0956190 0 -0.0638906" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.0956190 0 -0.0638906 0.1062461 0 -0.0440086" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.1062461 0 -0.0440086 0.1127903 0 -0.0224354" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.1127903 0 -0.0224354 0.1150000 0 -0.0000000" rgba=".09 .14 .2 1" />
+        </body>
+        <geom name="m3508_L" type="cylinder" size=".021 .01755" pos="0 -0.04505 0.159" quat="1 1 0 0" rgba=".05 .55 .53 1" />
+        <geom name="guard_L" type="mesh" mesh="guard_L" rgba=".08 .46 .53 1" friction="0.65 0.003 0.0001" />
+      </body>
+      <body name="carrier_R" pos="0 -0.1175 0">
+        <joint name="hip_R" axis="0 -1 0" range="-0.698131700798 3.83972435439" damping="0.12" armature="0.003" />
+        <inertial mass="0.5830227332871456" pos="-0.00330104654133 0.00945805685198 0.0809333884083" fullinertia="0.00295636578191 0.00373617988155 0.00170585225047 -1.8264431434e-05 -0.000199901015752 -0.000371749277138" />
+        <geom class="visual" type="capsule" fromto="0 0 0 0 0 .158" size=".012" />
+        <geom class="visual" type="capsule" fromto=".08 0 .09 -.08 0 .09" size=".009" />
+        <body name="wheel_R" pos="0 0 .06">
+          <joint name="spin_R" axis="0 1 0" damping="0.007" armature="0.00177777777778" />
+          <inertial mass="0.49105969310326303" pos="-1.30938480071e-15 -0.000268105546793 4.56148553794e-16" fullinertia="0.00353762228358 0.00692913739562 0.00353762228358 -1.08461907151e-18 -7.29464774175e-18 6.88833000742e-18" />
+          <geom name="contact_R" type="cylinder" size=".13 .0225" quat="1 1 0 0" rgba="0 0 0 0" friction="1 0.003 0.0001" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.1150000 0 0.0000000 0.1127903 0 0.0224354" rgba=".96 .53 .14 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.1127903 0 0.0224354 0.1062461 0 0.0440086" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.1062461 0 0.0440086 0.0956190 0 0.0638906" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.0956190 0 0.0638906 0.0813173 0 0.0813173" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.0813173 0 0.0813173 0.0638906 0 0.0956190" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.0638906 0 0.0956190 0.0440086 0 0.1062461" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.0440086 0 0.1062461 0.0224354 0 0.1127903" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.0224354 0 0.1127903 0.0000000 0 0.1150000" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.0000000 0 0.1150000 -0.0224354 0 0.1127903" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0224354 0 0.1127903 -0.0440086 0 0.1062461" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0440086 0 0.1062461 -0.0638906 0 0.0956190" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0638906 0 0.0956190 -0.0813173 0 0.0813173" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0813173 0 0.0813173 -0.0956190 0 0.0638906" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0956190 0 0.0638906 -0.1062461 0 0.0440086" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.1062461 0 0.0440086 -0.1127903 0 0.0224354" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.1127903 0 0.0224354 -0.1150000 0 0.0000000" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.1150000 0 0.0000000 -0.1127903 0 -0.0224354" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.1127903 0 -0.0224354 -0.1062461 0 -0.0440086" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.1062461 0 -0.0440086 -0.0956190 0 -0.0638906" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0956190 0 -0.0638906 -0.0813173 0 -0.0813173" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0813173 0 -0.0813173 -0.0638906 0 -0.0956190" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0638906 0 -0.0956190 -0.0440086 0 -0.1062461" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0440086 0 -0.1062461 -0.0224354 0 -0.1127903" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0224354 0 -0.1127903 -0.0000000 0 -0.1150000" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0000000 0 -0.1150000 0.0224354 0 -0.1127903" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.0224354 0 -0.1127903 0.0440086 0 -0.1062461" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.0440086 0 -0.1062461 0.0638906 0 -0.0956190" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.0638906 0 -0.0956190 0.0813173 0 -0.0813173" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.0813173 0 -0.0813173 0.0956190 0 -0.0638906" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.0956190 0 -0.0638906 0.1062461 0 -0.0440086" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.1062461 0 -0.0440086 0.1127903 0 -0.0224354" rgba=".09 .14 .2 1" />
+          <geom class="visual" type="capsule" size=".015" fromto="0.1127903 0 -0.0224354 0.1150000 0 -0.0000000" rgba=".09 .14 .2 1" />
+        </body>
+        <geom name="m3508_R" type="cylinder" size=".021 .01755" pos="0 0.04505 0.159" quat="1 1 0 0" rgba=".05 .55 .53 1" />
+        <geom name="guard_R" type="mesh" mesh="guard_R" rgba=".08 .46 .53 1" friction="0.65 0.003 0.0001" />
+      </body>
+      <geom class="visual" type="cylinder" size=".0285 .02345" pos="0 0.06655 0" quat="1 1 0 0" rgba=".96 .53 .14 1" />
+      <geom class="visual" type="cylinder" size=".0285 .02345" pos="0 -0.06655 0" quat="1 1 0 0" rgba=".96 .53 .14 1" />
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="drive_L" joint="spin_L" gear="1" ctrlrange="-4 4" forcerange="-2.048 2.048" />
+    <motor name="drive_R" joint="spin_R" gear="1" ctrlrange="-4 4" forcerange="-2.048 2.048" />
+    <motor name="lift_L" joint="hip_L" gear="1" ctrlrange="-12.5 12.5" forcerange="-3.5 3.5" />
+    <motor name="lift_R" joint="hip_R" gear="1" ctrlrange="-12.5 12.5" forcerange="-3.5 3.5" />
+  </actuator>
+  <custom>
+    <numeric name="motor_envelope" data="4 30.4441272084 61.5228561328 12.5 0 23.2477856366" />
+    <numeric name="control_contract" data="65 65 160 160 -0.523598775598 3.66519142919 -0.663225115758 3.80481776935" />
+  </custom>
+  <sensor>
+    <jointvel name="drive_L_rad_s" joint="spin_L" />
+    <actuatorfrc name="drive_L_Nm" actuator="drive_L" />
+    <jointvel name="drive_R_rad_s" joint="spin_R" />
+    <actuatorfrc name="drive_R_Nm" actuator="drive_R" />
+    <jointvel name="lift_L_rad_s" joint="hip_L" />
+    <actuatorfrc name="lift_L_Nm" actuator="lift_L" />
+    <jointvel name="lift_R_rad_s" joint="hip_R" />
+    <actuatorfrc name="lift_R_Nm" actuator="lift_R" />
+  </sensor>
+</mujoco>

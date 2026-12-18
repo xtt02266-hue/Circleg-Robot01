@@ -1,0 +1,367 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="RingLeg16">
+  <mujoco>
+    <compiler discardvisual="false" fusestatic="false" balanceinertia="false" />
+  </mujoco>
+  <link name="base">
+    <inertial>
+      <origin xyz="0.00295708619889 0.00114276592814 0.0406136760897" rpy="0 0 0" />
+      <mass value="2.596902512218878" />
+      <inertia ixx="0.013485937098495973" iyy="0.00898976958637061" izz="0.009874807782228939" ixy="4.6358387188580696e-05" ixz="-0.0002501892286047459" iyz="-0.0003376314376666906" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="base__Beam.stl" />
+      </geometry>
+      <material name="paint_3B8B92">
+        <color rgba="0.23137254902 0.545098039216 0.572549019608 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="base__Body.stl" />
+      </geometry>
+      <material name="paint_B2C7CD">
+        <color rgba="0.698039215686 0.780392156863 0.803921568627 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="base__ControllerDeck.stl" />
+      </geometry>
+      <material name="paint_507388">
+        <color rgba="0.313725490196 0.450980392157 0.533333333333 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="base__FixedPanel.stl" />
+      </geometry>
+      <material name="paint_96B2C2">
+        <color rgba="0.588235294118 0.698039215686 0.760784313725 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="base__Lid.stl" />
+      </geometry>
+      <material name="paint_334C61">
+        <color rgba="0.2 0.298039215686 0.380392156863 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="base__RackPlate.stl" />
+      </geometry>
+      <material name="paint_507388">
+        <color rgba="0.313725490196 0.450980392157 0.533333333333 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="base__metal.stl" />
+      </geometry>
+      <material name="paint_85939D">
+        <color rgba="0.521568627451 0.576470588235 0.61568627451 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="shell_collision.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-6.89263461121e-19 0.027 0.116" rpy="0 0 0" />
+      <geometry>
+        <box size=".072 .048 .012" />
+      </geometry>
+      <material name="paint_208678">
+        <color rgba="0.125490196078 0.525490196078 0.470588235294 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.01 -0.03307 0.07245" rpy="0 0 0" />
+      <geometry>
+        <box size=".079 .0506 .0669" />
+      </geometry>
+      <material name="paint_324B62">
+        <color rgba="0.196078431373 0.294117647059 0.38431372549 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.01 0.001 0.073" rpy="0 0 0" />
+      <geometry>
+        <box size=".069 .148 .058" />
+      </geometry>
+      <material name="paint_DA9839">
+        <color rgba="0.854901960784 0.596078431373 0.223529411765 1" />
+      </material>
+    </visual>
+  </link>
+  <link name="carrier_L">
+    <inertial>
+      <origin xyz="-0.00330104654133 -0.00945805685198 0.0809333884083" rpy="0 0 0" />
+      <mass value="0.5830227332871456" />
+      <inertia ixx="0.0029563657819108315" iyy="0.0037361798815475494" izz="0.0017058522504668305" ixy="1.8264431434014402e-05" ixz="-0.00019990101575151193" iyz="0.00037174927713793873" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="carrier_L__Carrier.stl" />
+      </geometry>
+      <material name="paint_5B7386">
+        <color rgba="0.356862745098 0.450980392157 0.525490196078 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="carrier_L__Crown.stl" />
+      </geometry>
+      <material name="paint_197787">
+        <color rgba="0.0980392156863 0.466666666667 0.529411764706 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="carrier_L__M3508.stl" />
+      </geometry>
+      <material name="paint_218477">
+        <color rgba="0.129411764706 0.517647058824 0.466666666667 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="carrier_L__metal.stl" />
+      </geometry>
+      <material name="paint_85939D">
+        <color rgba="0.521568627451 0.576470588235 0.61568627451 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.04505 0.159" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius=".021" length=".0351" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="guard_L.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="hip_L" type="revolute">
+    <parent link="base" />
+    <child link="carrier_L" />
+    <origin xyz="0 0.1175 0" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-0.698131700798" upper="3.83972435439" effort="12.5" velocity="23.24778564" />
+    <dynamics damping=".12" friction="0" />
+  </joint>
+  <link name="wheel_L">
+    <inertial>
+      <origin xyz="-1.30496903543e-15 0.000268105546793 4.39368645716e-16" rpy="0 0 0" />
+      <mass value="0.49105969310326303" />
+      <inertia ixx="0.003537622283578625" iyy="0.006929137395619044" izz="0.003537622283578653" ixy="1.2610864746738439e-18" ixz="-7.247213896707794e-18" iyz="-7.758682830506482e-18" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="wheel_L__Gear.stl" />
+      </geometry>
+      <material name="paint_DE9535">
+        <color rgba="0.870588235294 0.58431372549 0.207843137255 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="wheel_L__Rail.stl" />
+      </geometry>
+      <material name="paint_50697C">
+        <color rgba="0.313725490196 0.411764705882 0.486274509804 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="wheel_L__Rib.stl" />
+      </geometry>
+      <material name="paint_286592">
+        <color rgba="0.156862745098 0.396078431373 0.572549019608 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="wheel_L__Tire.stl" />
+      </geometry>
+      <material name="paint_242D36">
+        <color rgba="0.141176470588 0.176470588235 0.211764705882 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="wheel_L__metal.stl" />
+      </geometry>
+      <material name="paint_85939D">
+        <color rgba="0.521568627451 0.576470588235 0.61568627451 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius=".13" length=".045" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="spin_L" type="continuous">
+    <parent link="carrier_L" />
+    <child link="wheel_L" />
+    <origin xyz="0 0 0.06" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="4" velocity="61.52285613" />
+    <dynamics damping=".007" friction="0" />
+  </joint>
+  <link name="carrier_R">
+    <inertial>
+      <origin xyz="-0.00330104654133 0.00945805685198 0.0809333884083" rpy="0 0 0" />
+      <mass value="0.5830227332871456" />
+      <inertia ixx="0.0029563657819108315" iyy="0.0037361798815475494" izz="0.0017058522504668305" ixy="-1.8264431434014402e-05" ixz="-0.00019990101575151196" iyz="-0.00037174927713793873" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="carrier_R__Carrier.stl" />
+      </geometry>
+      <material name="paint_5B7386">
+        <color rgba="0.356862745098 0.450980392157 0.525490196078 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="carrier_R__Crown.stl" />
+      </geometry>
+      <material name="paint_197787">
+        <color rgba="0.0980392156863 0.466666666667 0.529411764706 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="carrier_R__M3508.stl" />
+      </geometry>
+      <material name="paint_218477">
+        <color rgba="0.129411764706 0.517647058824 0.466666666667 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="carrier_R__metal.stl" />
+      </geometry>
+      <material name="paint_85939D">
+        <color rgba="0.521568627451 0.576470588235 0.61568627451 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0.04505 0.159" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius=".021" length=".0351" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="guard_R.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="hip_R" type="revolute">
+    <parent link="base" />
+    <child link="carrier_R" />
+    <origin xyz="0 -0.1175 0" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-0.698131700798" upper="3.83972435439" effort="12.5" velocity="23.24778564" />
+    <dynamics damping=".12" friction="0" />
+  </joint>
+  <link name="wheel_R">
+    <inertial>
+      <origin xyz="-1.30938480071e-15 -0.000268105546793 4.56148553794e-16" rpy="0 0 0" />
+      <mass value="0.49105969310326303" />
+      <inertia ixx="0.0035376222835786235" iyy="0.006929137395619042" izz="0.003537622283578653" ixy="-1.0846190715142312e-18" ixz="-7.294647741754035e-18" iyz="6.888330007423087e-18" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="wheel_R__Gear.stl" />
+      </geometry>
+      <material name="paint_DE9535">
+        <color rgba="0.870588235294 0.58431372549 0.207843137255 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="wheel_R__Rail.stl" />
+      </geometry>
+      <material name="paint_50697C">
+        <color rgba="0.313725490196 0.411764705882 0.486274509804 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="wheel_R__Rib.stl" />
+      </geometry>
+      <material name="paint_286592">
+        <color rgba="0.156862745098 0.396078431373 0.572549019608 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="wheel_R__Tire.stl" />
+      </geometry>
+      <material name="paint_242D36">
+        <color rgba="0.141176470588 0.176470588235 0.211764705882 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="wheel_R__metal.stl" />
+      </geometry>
+      <material name="paint_85939D">
+        <color rgba="0.521568627451 0.576470588235 0.61568627451 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius=".13" length=".045" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="spin_R" type="continuous">
+    <parent link="carrier_R" />
+    <child link="wheel_R" />
+    <origin xyz="0 0 0.06" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="4" velocity="61.52285613" />
+    <dynamics damping=".007" friction="0" />
+  </joint>
+</robot>

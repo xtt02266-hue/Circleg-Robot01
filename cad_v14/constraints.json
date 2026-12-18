@@ -1,0 +1,93 @@
+{
+  "version": "V14-CAD12",
+  "actuator_order": [
+    "drive_L",
+    "drive_R",
+    "lift_L",
+    "lift_R"
+  ],
+  "policy_hz": 100,
+  "physics_hz": 500,
+  "tau_lpf_alpha": 0.6,
+  "wheel_slew_Nm_s": 65.0,
+  "hip_slew_Nm_s": 160.0,
+  "hip": {
+    "soft_deg": [
+      -30,
+      210
+    ],
+    "episode_deg": [
+      -38,
+      218
+    ],
+    "xml_deg": [
+      -40,
+      220
+    ],
+    "spring_Nm_rad": 18.0,
+    "damping_Nm_s_rad": 0.5,
+    "gravity_ff_Nm": 0.9,
+    "overload": {
+      "default": "peak5s",
+      "simulation_only": true,
+      "modes": {
+        "rated": [
+          3.5,
+          9.0
+        ],
+        "burst9": [
+          9.0,
+          9.0
+        ],
+        "peak12": [
+          12.5,
+          9.0
+        ],
+        "scale12": [
+          12.5,
+          12.5
+        ],
+        "peak5s": [
+          12.5,
+          12.5
+        ]
+      },
+      "peak_plateau_s": 5.0,
+      "peak_plateau_source": "user simulation assumption, not a manufacturer duration",
+      "action_knee": 0.8,
+      "inner_gain_Nm": 9.0
+    }
+  },
+  "command": {
+    "vx_m_s": [
+      -1.5,
+      2.0
+    ],
+    "yaw_rad_s": [
+      -3.5,
+      3.5
+    ],
+    "height_m": [
+      0.07,
+      0.19
+    ]
+  },
+  "termination": {
+    "min_upright": 0.65,
+    "min_hip_height_m": 0.032,
+    "max_abs_body_vx_m_s": 2.8,
+    "stall_min_cmd_m_s": 0.2,
+    "stall_progress_m_s": 0.12,
+    "stall_steps": 180,
+    "lane_margin_m": 1.35,
+    "bridge_margin_m": 0.85
+  },
+  "wheel": {
+    "default": "peak3s",
+    "peak_output_Nm": 4.0,
+    "peak_plateau_s": 3.0,
+    "action_knee": 0.8,
+    "simulation_only": true,
+    "source": "User-defined wheel-side simulation limit. Rated-power proxy above peak knee."
+  }
+}

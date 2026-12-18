@@ -1,0 +1,51 @@
+# Python & 虚拟环境
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# 历史 CAD 压缩包与旧版本目录
+RingLeg-CAD-V*.zip
+cad_v08/
+cad_v09/
+cad_v10/
+cad_v11/
+cad_v12/
+cad_v13/
+locomotion/
+ringleg.xml
+ringleg_env.py
+make_model.py
+demo.py
+balance.txt
+preview.png
+
+# 旧版 V14 大体积网格、临时视频与旧权重
+cad_v14/meshes/
+cad_v14/preliminary/
+cad_v14/v9_init.pt
+cad_v14/v9_reference.onnx
+cad_v14/visual.xml
+cad_v14/visual_pro.xml
+*.mp4
+
+# 仅保留最新双模型最优部署权重 (ONNX + STM32H7 C 头文件)，忽略其余训练日志与中间产物
+runs/*
+!runs/v20_cad16_pd_s42/
+runs/v20_cad16_pd_s42/*
+!runs/v20_cad16_pd_s42/locomotion_v5_cad14_best_95_elu.onnx
+!runs/v20_cad16_pd_s42/locomotion_v5_cad14_best_95_elu_weights.h
+!runs/v20_cad16_recovery_s42/
+runs/v20_cad16_recovery_s42/*
+!runs/v20_cad16_recovery_s42/recovery_cad14_best_95_elu.onnx
+!runs/v20_cad16_recovery_s42/recovery_cad14_best_95_elu_weights.h
+*.log
+*.tfevents*
+
+# 系统与编辑器文件
+.DS_Store
+*.swp

@@ -1,0 +1,121 @@
+<mujoco model="RingLeg RL">
+  <compiler angle="radian"/>
+  <option timestep=".002" integrator="implicitfast" cone="elliptic"/>
+  <default>
+    <geom contype="1" conaffinity="2" friction="1 .003 .0001" solref=".008 1"/>
+    <default class="visual"><geom contype="0" conaffinity="0" rgba=".26 .43 .56 1"/></default>
+  </default>
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" rgb1=".64 .71 .76" rgb2=".83 .87 .89" width="256" height="256"/>
+    <material name="floor" texture="grid" texrepeat="4 4" texuniform="true"/>
+  </asset>
+  <worldbody>
+    <light pos="0 -1 3" dir="0 .3 -1"/>
+    <geom name="floor" type="plane" size="0 0 .1" material="floor" contype="2" conaffinity="1"/>
+    <body name="base" pos="0 0 .0701">
+      <freejoint/>
+      <camera name="follow" mode="track" pos=".55 -.95 .43" xyaxes=".866 .5 0 -.15 .26 .954"/>
+      <inertial pos="0 0 .035" mass="2.2" diaginertia=".011 .009 .0085"/>
+      <geom name="shell" type="box" size=".065 .085 .0875" pos="0 0 .0425" rgba=".66 .78 .83 1"/>
+      <geom class="visual" type="box" size=".003 .055 .009" pos=".065 0 .1" rgba=".04 .32 .38 1"/>
+
+      <body name="carrier_L" pos="0 0.1175 0">
+        <joint name="hip_L" axis="0 -1 0" range="0 3.141593" damping=".12" armature=".003"/>
+        <inertial pos="0 0 .075" mass=".45" diaginertia=".002 .003 .0016"/>
+        <geom class="visual" type="capsule" fromto="0 0 0 0 0 .158" size=".012"/>
+        <geom class="visual" type="capsule" fromto=".08 0 .09 -.08 0 .09" size=".009"/>
+        <geom class="visual" type="cylinder" pos="0 0 .159" size=".021 .016" quat="1 1 0 0" rgba=".05 .6 .58 1"/>
+        <geom class="visual" type="cylinder" size=".025 .0275" quat="1 1 0 0" rgba=".96 .53 .14 1"/>
+        <body name="wheel_L" pos="0 0 .06">
+          <joint name="spin_L" axis="0 1 0" damping=".007" armature=".001"/>
+          <inertial pos="0 0 0" mass=".45" diaginertia=".0034 .0066 .0034"/>
+          <geom name="contact_L" type="cylinder" size=".13 .0225" quat="1 1 0 0" rgba="0 0 0 0"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.1150000 0 0.0000000 0.1127903 0 0.0224354" rgba=".96 .53 .14 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.1127903 0 0.0224354 0.1062461 0 0.0440086" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.1062461 0 0.0440086 0.0956190 0 0.0638906" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.0956190 0 0.0638906 0.0813173 0 0.0813173" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.0813173 0 0.0813173 0.0638906 0 0.0956190" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.0638906 0 0.0956190 0.0440086 0 0.1062461" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.0440086 0 0.1062461 0.0224354 0 0.1127903" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.0224354 0 0.1127903 0.0000000 0 0.1150000" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.0000000 0 0.1150000 -0.0224354 0 0.1127903" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0224354 0 0.1127903 -0.0440086 0 0.1062461" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0440086 0 0.1062461 -0.0638906 0 0.0956190" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0638906 0 0.0956190 -0.0813173 0 0.0813173" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0813173 0 0.0813173 -0.0956190 0 0.0638906" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0956190 0 0.0638906 -0.1062461 0 0.0440086" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.1062461 0 0.0440086 -0.1127903 0 0.0224354" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.1127903 0 0.0224354 -0.1150000 0 0.0000000" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.1150000 0 0.0000000 -0.1127903 0 -0.0224354" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.1127903 0 -0.0224354 -0.1062461 0 -0.0440086" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.1062461 0 -0.0440086 -0.0956190 0 -0.0638906" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0956190 0 -0.0638906 -0.0813173 0 -0.0813173" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0813173 0 -0.0813173 -0.0638906 0 -0.0956190" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0638906 0 -0.0956190 -0.0440086 0 -0.1062461" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0440086 0 -0.1062461 -0.0224354 0 -0.1127903" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0224354 0 -0.1127903 -0.0000000 0 -0.1150000" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0000000 0 -0.1150000 0.0224354 0 -0.1127903" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.0224354 0 -0.1127903 0.0440086 0 -0.1062461" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.0440086 0 -0.1062461 0.0638906 0 -0.0956190" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.0638906 0 -0.0956190 0.0813173 0 -0.0813173" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.0813173 0 -0.0813173 0.0956190 0 -0.0638906" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.0956190 0 -0.0638906 0.1062461 0 -0.0440086" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.1062461 0 -0.0440086 0.1127903 0 -0.0224354" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.1127903 0 -0.0224354 0.1150000 0 -0.0000000" rgba=".09 .14 .2 1"/>
+        </body>
+      </body>
+
+      <body name="carrier_R" pos="0 -0.1175 0">
+        <joint name="hip_R" axis="0 -1 0" range="0 3.141593" damping=".12" armature=".003"/>
+        <inertial pos="0 0 .075" mass=".45" diaginertia=".002 .003 .0016"/>
+        <geom class="visual" type="capsule" fromto="0 0 0 0 0 .158" size=".012"/>
+        <geom class="visual" type="capsule" fromto=".08 0 .09 -.08 0 .09" size=".009"/>
+        <geom class="visual" type="cylinder" pos="0 0 .159" size=".021 .016" quat="1 1 0 0" rgba=".05 .6 .58 1"/>
+        <geom class="visual" type="cylinder" size=".025 .0275" quat="1 1 0 0" rgba=".96 .53 .14 1"/>
+        <body name="wheel_R" pos="0 0 .06">
+          <joint name="spin_R" axis="0 1 0" damping=".007" armature=".001"/>
+          <inertial pos="0 0 0" mass=".45" diaginertia=".0034 .0066 .0034"/>
+          <geom name="contact_R" type="cylinder" size=".13 .0225" quat="1 1 0 0" rgba="0 0 0 0"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.1150000 0 0.0000000 0.1127903 0 0.0224354" rgba=".96 .53 .14 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.1127903 0 0.0224354 0.1062461 0 0.0440086" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.1062461 0 0.0440086 0.0956190 0 0.0638906" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.0956190 0 0.0638906 0.0813173 0 0.0813173" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.0813173 0 0.0813173 0.0638906 0 0.0956190" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.0638906 0 0.0956190 0.0440086 0 0.1062461" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.0440086 0 0.1062461 0.0224354 0 0.1127903" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.0224354 0 0.1127903 0.0000000 0 0.1150000" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.0000000 0 0.1150000 -0.0224354 0 0.1127903" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0224354 0 0.1127903 -0.0440086 0 0.1062461" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0440086 0 0.1062461 -0.0638906 0 0.0956190" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0638906 0 0.0956190 -0.0813173 0 0.0813173" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0813173 0 0.0813173 -0.0956190 0 0.0638906" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0956190 0 0.0638906 -0.1062461 0 0.0440086" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.1062461 0 0.0440086 -0.1127903 0 0.0224354" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.1127903 0 0.0224354 -0.1150000 0 0.0000000" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.1150000 0 0.0000000 -0.1127903 0 -0.0224354" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.1127903 0 -0.0224354 -0.1062461 0 -0.0440086" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.1062461 0 -0.0440086 -0.0956190 0 -0.0638906" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0956190 0 -0.0638906 -0.0813173 0 -0.0813173" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0813173 0 -0.0813173 -0.0638906 0 -0.0956190" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0638906 0 -0.0956190 -0.0440086 0 -0.1062461" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0440086 0 -0.1062461 -0.0224354 0 -0.1127903" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0224354 0 -0.1127903 -0.0000000 0 -0.1150000" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="-0.0000000 0 -0.1150000 0.0224354 0 -0.1127903" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.0224354 0 -0.1127903 0.0440086 0 -0.1062461" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.0440086 0 -0.1062461 0.0638906 0 -0.0956190" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.0638906 0 -0.0956190 0.0813173 0 -0.0813173" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.0813173 0 -0.0813173 0.0956190 0 -0.0638906" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.0956190 0 -0.0638906 0.1062461 0 -0.0440086" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.1062461 0 -0.0440086 0.1127903 0 -0.0224354" rgba=".09 .14 .2 1"/>
+          <geom class="visual" type="capsule" size=".015" fromto="0.1127903 0 -0.0224354 0.1150000 0 -0.0000000" rgba=".09 .14 .2 1"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="drive_L" joint="spin_L" gear="1.536" ctrlrange="-1 1"/>
+    <motor name="drive_R" joint="spin_R" gear="1.536" ctrlrange="-1 1"/>
+    <position name="lift_L" joint="hip_L" kp="28" kv="1.2" ctrlrange="0 3.141593" forcerange="-3 3"/>
+    <position name="lift_R" joint="hip_R" kp="28" kv="1.2" ctrlrange="0 3.141593" forcerange="-3 3"/>
+  </actuator>
+</mujoco>

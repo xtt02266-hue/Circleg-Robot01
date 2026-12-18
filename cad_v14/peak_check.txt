@@ -1,0 +1,2 @@
+drive_L 4.0 Nm 1500 ticks 3.0 s, final 2.048 Nm, slew 65.0 Nm/s
+lift_L 12.5 Nm 2500 ticks 5.0 s, final 3.5 Nm, slew 160.0 Nm/s

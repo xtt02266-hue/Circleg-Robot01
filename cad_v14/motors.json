@@ -1,0 +1,83 @@
+{
+  "M3508_C620": {
+    "volts": 24,
+    "drive_teeth": 18,
+    "ring_teeth": 288,
+    "assumed_efficiency": 0.8,
+    "v4_command_limit_Nm": 2.048,
+    "rotor_continuous_Nm": 0.16,
+    "rotor_peak_Nm": 0.33,
+    "rotor_loaded_rpm": 9085,
+    "rotor_no_load_rpm": 9400
+  },
+  "DM_J4310P_2EC": {
+    "volts": 24,
+    "internal_reduction": 10,
+    "rated_output_Nm": 3.5,
+    "peak_output_Nm": 12.5,
+    "v4_command_limit_Nm": 9.0,
+    "output_Nm_rpm_24V": [
+      [
+        0,
+        222
+      ],
+      [
+        0.18,
+        220
+      ],
+      [
+        0.5,
+        216
+      ],
+      [
+        1,
+        208
+      ],
+      [
+        1.5,
+        200
+      ],
+      [
+        2,
+        194
+      ],
+      [
+        2.5,
+        185
+      ],
+      [
+        3,
+        176
+      ],
+      [
+        3.5,
+        168
+      ],
+      [
+        4,
+        157
+      ],
+      [
+        4.5,
+        146
+      ],
+      [
+        4.9,
+        135
+      ],
+      [
+        7.0,
+        85
+      ],
+      [
+        9.0,
+        38
+      ],
+      [
+        12.5,
+        0
+      ]
+    ],
+    "note": "At >4.9 Nm curve is hypothetical. No validated duration or speed at peak. See README."
+  }
+}

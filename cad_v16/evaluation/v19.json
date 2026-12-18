@@ -1,0 +1,18 @@
+{
+  "val_score": 98.68,
+  "safety_fails": 0,
+  "hip_guard_hits": 0,
+  "max_vx": 2.82,
+  "vx_2s": 2.78,
+  "p3_deg": 21.4,
+  "brk3_m": 2.54,
+  "stand_cm": 23.05,
+  "sit_cm": 2.61,
+  "pure_st_cm": 26.3,
+  "st20_nom": "7/7",
+  "st20_dr": "6/8",
+  "pro_pass": "7/8",
+  "pro_detail": ".SSRDCCW",
+  "min_margin_deg": 7.9,
+  "eval_sec": 20.2
+}

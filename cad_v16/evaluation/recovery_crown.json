@@ -1,0 +1,16 @@
+{
+  "val_score": 110.35,
+  "total_pass_20": 20,
+  "F": "4/4",
+  "B": "4/4",
+  "U": "4/4",
+  "S": "8/8",
+  "DR": "8/8",
+  "handoff": "0/0",
+  "mean_t": 1.44,
+  "guard_hits": 0,
+  "min_margin_deg": 3.0,
+  "max_w_peak": 4.0,
+  "max_h_peak": 7.43,
+  "eval_sec": 3.2
+}

@@ -1,0 +1,116 @@
+{
+  "mass_g": {
+    "4310P": 305,
+    "M3508": 120,
+    "BearingA": 5.3,
+    "BearingB": 5.3,
+    "Bearing_proxy": 1.55,
+    "OutputHub": 20
+  },
+  "density_g_cm3": {
+    "Tire": 0.57,
+    "Gear": 0.95,
+    "Rib": 0.85,
+    "Rail": 0.95,
+    "Roller": 1.1,
+    "Carrier": 2.7,
+    "Support": 2.7,
+    "Bridge": 2.7,
+    "HubCap": 2.7,
+    "Eccentric": 2.7,
+    "EndSpacer": 2.7,
+    "CenterTube": 2.7,
+    "Axle": 7.85,
+    "Post": 2.7,
+    "TieScrew": 7.85,
+    "Shim": 7.85,
+    "Screw": 7.85,
+    "Washer": 7.85,
+    "Pinion": 7.85,
+    "Sun": 7.85,
+    "SocketShaft": 7.85,
+    "Fastener": 7.85,
+    "Body": 1.15,
+    "Lid": 1.15,
+    "FixedPanel": 1.15,
+    "FixedBolt": 7.85,
+    "FixedCap": 2.7,
+    "FixedSaddle": 2.7
+  },
+  "additional_boxes": [
+    {
+      "name": "battery",
+      "group": "base",
+      "mass_g": 660,
+      "center_mm": [
+        0,
+        0,
+        56
+      ],
+      "size_mm": [
+        105,
+        76,
+        52
+      ]
+    },
+    {
+      "name": "electronics",
+      "group": "base",
+      "mass_g": 180,
+      "center_mm": [
+        0,
+        0,
+        100
+      ],
+      "size_mm": [
+        95,
+        116,
+        22
+      ]
+    },
+    {
+      "name": "wiring",
+      "group": "base",
+      "mass_g": 90,
+      "center_mm": [
+        0,
+        0,
+        30
+      ],
+      "size_mm": [
+        100,
+        145,
+        120
+      ]
+    },
+    {
+      "name": "C620",
+      "group": "carrier",
+      "mass_g": 35,
+      "center_mm": [
+        0,
+        117.5,
+        83
+      ],
+      "size_mm": [
+        50,
+        15,
+        26
+      ]
+    }
+  ],
+  "armature_kg_m2": {
+    "hip": 0.003,
+    "spin": 0.00177777777778
+  },
+  "damping_Nms_rad": {
+    "hip": 0.12,
+    "spin": 0.007
+  },
+  "tire_friction": [
+    1.0,
+    0.003,
+    0.0001
+  ],
+  "electronics_budget_g": 1000
+}
